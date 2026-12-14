@@ -11,31 +11,31 @@ Work in this order: (1) search the folder, (2) review by eye, (3) compare with t
 
 ## Steps
 1. **Set the scope.** The folder that will be handed over or published. Ask if it is unclear.
-2. **Search the folder** with your own file search. Skip `node_modules`, `.git`, `venv`, `.venv`, `.next`, `__pycache__` and `vendor`. Include hidden and git-ignored files, because they can end up in a zip. Ask for **file names only** first (no matching lines), so values do not land in the chat. Use the search table below.
+2. **Search the folder** with your own file search. Skip folders that hold installed dependencies, build output, caches and version control data. Include hidden and git-ignored files, because they can end up in a zip. Ask for **file names only** first (no matching lines), so values do not land in the chat. Use the search table below.
 3. **Open each matching file and sort each match**: real / sample / not a problem. Do not write the value anywhere. If you must refer to it, show the first 4 characters only (`sk-a****`).
 4. **Review by eye** what a search cannot catch (checklist below). Mark anything you could not check as "not checked"; do not tick it.
 5. **Compare with the acceptance criteria.** Look for a spec, statement of work or ticket list. Sort each criterion into verified / not yet / cannot verify, and note how it was verified (which screen, which action). If there is no written spec, ask the user for the criteria.
-6. **If a real key is found**, explain that deleting it is not enough. A key that has been in a file, a chat or git history should be treated as leaked: revoke it, issue a new one, and keep the new one out of the deliverable (for example in `.env`). Propose the steps.
+6. **If a real key is found**, explain that deleting it is not enough. A key that has been in a file, a chat or git history should be treated as leaked: revoke it, issue a new one, and keep the new one out of the deliverable (for example in an environment file that is never handed over). Propose the steps.
 7. **Give a verdict**: PASS / FIX FIRST (with the list) / STOP (a real key or personal data may already be exposed).
 8. Write `delivery/check.md` in the format below.
 
 ## Search table
-| Look for | Regular expression or file names |
+| Look for | What it looks like |
 |---|---|
-| Known key formats | `sk-[A-Za-z0-9_-]{20,}`, `AKIA[0-9A-Z]{16}`, `gh[pousr]_[A-Za-z0-9]{30,}`, `github_pat_[A-Za-z0-9_]{30,}`, `xox[abprs]-[A-Za-z0-9-]{10,}`, `AIza[0-9A-Za-z_-]{35}`, `[sr]k_live_[0-9A-Za-z]{20,}` |
-| Webhooks and private keys | `hooks\.slack\.com/services/`, `discord(app)?\.com/api/webhooks/`, `BEGIN [A-Z ]*PRIVATE KEY` |
-| Connection string with a password | `[a-z][a-z0-9+]*://[^/:@ ]+:[^/@ ]+@` |
-| Assignments | names such as api key, secret, token, password or webhook url followed by `=` or `:` and a quoted value of 8 or more characters |
-| Personal data | email addresses (ignore `example.com`), phone numbers, national ID and card-like numbers |
-| Files to open | `.env` and `.env.*` (not `.env.example`), `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `credentials*.json`, `service-account*.json`, `*.sqlite`, `*.db`, `*.csv`, `*.xlsx`, `*.tsv` |
+| Known key formats | Long random strings that start with a prefix used by a well-known provider: AI services, cloud platforms, code hosting, chat tools, maps, payments. Use the prefixes you know, including live payment keys |
+| Webhooks and private keys | Incoming webhook addresses for chat tools, and the header line of a private key block |
+| Connection strings | A database or service address with a user name and a password inside it |
+| Assignments | Names such as api key, secret, password or webhook url, followed by an equals sign or a colon and a quoted value of 8 or more characters |
+| Personal data | Email addresses (ignore reserved example domains), phone numbers, national ID and card-like numbers |
+| Files to open | Environment files (a sample with empty values is fine), private key and certificate files, service account files, local databases, spreadsheets and data exports |
 
-If the folder is a git repository, also search its history for the known key formats. `git log --all --oneline -G '<expression>'` lists the commits without printing the values. Check whether `.env` is tracked with `git ls-files`.
+If the folder is under version control, also look through its history for the known key formats, in a read-only way that lists the commits without printing the values. Check whether an environment file is tracked.
 
 ## Review by eye
 - [ ] Test data contains no real customer names, phone numbers or emails
 - [ ] Screenshots and videos show no personal data or keys
-- [ ] `.env` is not in the deliverable; `.env.example` with empty values is
-- [ ] `.gitignore` lists `.env` (if git is used)
+- [ ] The environment file is not in the deliverable; a sample with empty values is
+- [ ] The ignore list covers the environment file (if version control is used)
 - [ ] Temporary code, test admin accounts and test passwords are gone
 - [ ] Errors and logs do not print keys or personal data
 - [ ] Paid services are in the client's name and on the client's card, not the developer's
