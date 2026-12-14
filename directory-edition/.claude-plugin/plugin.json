@@ -1,0 +1,19 @@
+{
+  "name": "nissy-pre-delivery-check",
+  "displayName": "Pre-delivery Check",
+  "version": "1.0.0",
+  "description": "Find leftover secrets, personal data and untested criteria before you hand a project to a client.",
+  "author": {
+    "name": "nissy works"
+  },
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "keywords": [
+    "freelance",
+    "delivery",
+    "secrets",
+    "handover",
+    "checklist"
+  ],
+  "homepage": "https://github.com/nn-nissy1010/pre-delivery-check",
+  "repository": "https://github.com/nn-nissy1010/pre-delivery-check"
+}
