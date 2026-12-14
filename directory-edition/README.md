@@ -5,7 +5,13 @@ A skill for freelance and contract developers. Run it before you hand a project 
 Claude searches the folder for hardcoded keys, likely personal data and risky files, checks the git history for known key formats, walks through a review by eye, compares the work with your acceptance criteria, and writes a one-page report with a verdict: PASS, FIX FIRST or STOP.
 
 ## Use
-Ask Claude: "Run a pre-delivery check on the app folder." The report is saved to `delivery/check.md`.
+Ask Claude in your own words. The report is saved to `delivery/check.md`.
+
+- "Run a pre-delivery check on the app folder."
+- "Can I make this repo public? Check the git history for keys too."
+- "Before I hand this over, compare it with the acceptance criteria in SPEC.md."
+
+If the report misses a file, tell Claude which folder to include. Report problems at https://github.com/nn-nissy1010/pre-delivery-check/issues
 
 ## What it runs and what it sends
 - This plugin contains instructions only. It has no scripts, hooks or servers, and it adds no network connections
