@@ -18,3 +18,6 @@ Ask Claude: "Run a pre-delivery check on the app folder." The report is saved to
 The search looks for common formats. It will miss some secrets and flag some harmless text. No matches does not mean safe, so do the review by eye every time.
 
 See LICENSE.txt for terms of use.
+
+## Privacy
+Nissy works receives no data from this plugin. See the [Privacy](https://github.com/nn-nissy1010/pre-delivery-check/blob/main/directory-edition/PRIVACY.md) page.
