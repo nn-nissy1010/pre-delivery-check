@@ -1,7 +1,7 @@
 {
   "name": "nissy-pre-delivery-check",
   "displayName": "Pre-delivery Check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find leftover secrets, personal data and untested criteria before you hand a project to a client.",
   "author": {
     "name": "nissy works"
