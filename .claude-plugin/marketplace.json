@@ -1,0 +1,13 @@
+{
+  "name": "nissy-works",
+  "owner": {
+    "name": "nissy works"
+  },
+  "plugins": [
+    {
+      "name": "nissy-pre-delivery-check",
+      "source": "./",
+      "description": "Find leftover secrets, personal data and untested criteria before you hand a project to a client."
+    }
+  ]
+}

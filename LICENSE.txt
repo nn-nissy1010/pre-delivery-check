@@ -1,0 +1,6 @@
+Pre-delivery Check - License
+Author: nissy works / Version 1.0 (December 2026)
+
+1. You may use this skill free of charge for your own or your company's work, modify it for that work, and give the results to your clients.
+2. You may not sell this skill or redistribute it, modified or not. Marketplaces and directories where the author lists it may host and deliver it.
+3. Provided as is, without warranty. The author is not liable for damages arising from its use. The scan reduces misses; it does not promise to find every secret or every item of personal data.
