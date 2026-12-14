@@ -14,8 +14,8 @@ Ask Claude in your own words. The report is saved to `delivery/check.md`.
 If the report misses a file, tell Claude which folder to include. Report problems at https://github.com/nn-nissy1010/pre-delivery-check/issues
 
 ## What it runs and what it sends
-- This plugin contains instructions only. It has no scripts, hooks or servers, and it adds no network connections
-- Claude uses its own file search, and git in read-only commands if the folder is a git repository
+- This plugin contains instructions only. It has no scripts and no servers, and it adds no network connections
+- Claude uses its own file search, and reads the version history if there is one
 - The only file it writes is the report
 - Files that Claude opens during the check become part of your conversation with Claude, like any other file you ask it to read. The skill tells Claude to list file names first and to keep values out of the report and the chat
 - Nothing is deleted, rotated or sent without your approval
